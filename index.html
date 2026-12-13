@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHVERSE – Beyond The Numbers</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Floating Mathematical Ambient Background -->
+  <div id="floating-universe" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. ANIMATED CLASSROOM MOVIE INTRODUCTION OVERLAY
+       ========================================================= -->
+  <section id="intro-overlay" class="intro-overlay">
+    <div class="intro-stage">
+      <div class="intro-top-bar">
+        <span class="intro-badge">🎬 ANIMATED STORY INTRO</span>
+        <div class="intro-controls">
+          <button id="btn-replay-intro" class="btn-ghost" title="Replay Intro">↺ Replay</button>
+          <button id="btn-skip-intro" class="btn-neon">Skip Introduction ➔</button>
+        </div>
+      </div>
+
+      <div class="classroom-scene">
+        <!-- Animated Chalkboard -->
+        <div class="classroom-blackboard">
+          <div class="board-header">ROOM 314 • NUMBER THEORY DISCOVERY</div>
+          <div id="intro-board-lines" class="board-lines"></div>
+          <div class="board-chalk-tray"></div>
+        </div>
+
+        <!-- Two School Friends (Aarav & Maya) Rendered via SVG -->
+        <div class="characters-stage">
+          <div id="intro-boy-slot" class="char-wrapper boy-pos"></div>
+          <div id="intro-girl-slot" class="char-wrapper girl-pos"></div>
+        </div>
+
+        <!-- Subtitle / Speech Caption Box -->
+        <div class="intro-dialogue-box">
+          <div id="intro-speaker-tag" class="speaker-tag">Aarav</div>
+          <p id="intro-dialogue-text" class="dialogue-text">Loading classroom...</p>
+          <div class="intro-progress-bar">
+            <div id="intro-progress-fill" class="intro-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN NAVIGATION & HEADER
+       ========================================================= -->
+  <header class="main-header">
+    <div class="brand-logo" onclick="navigateTo('home')">
+      <span class="logo-orb">∑</span>
+      <div>
+        <h1>MATHVERSE</h1>
+        <small>Beyond The Numbers</small>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav">
+      <button class="nav-btn active" data-section="home">🏠 Home</button>
+      <button class="nav-btn" data-section="theorems">🔮 Theorems</button>
+      <button class="nav-btn" data-section="realworld">🌍 Real World</button>
+      <button class="nav-btn" data-section="mathlab">🧪 The Math Lab</button>
+      <button class="nav-btn" data-section="ai-friend">🤖 AI Math Friend</button>
+      <button class="nav-btn" data-section="formulas">📜 Formulas</button>
+      <button class="nav-btn" data-section="dashboard">🏆 Progress & Quiz</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btn-watch-intro-again" class="btn-small-outline" title="Watch Classroom Story">🎬 Intro</button>
+      <div class="student-pill">
+        <span>🧑‍🎓</span>
+        <input id="student-name-input" type="text" value="Explorer" aria-label="Student Name" />
+        <span id="header-xp-badge" class="xp-pill">50 XP</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN APPLICATION VIEWS
+       ========================================================= -->
+  <main class="app-container">
+
+    <!-- VIEW A: HOME DASHBOARD -->
+    <section id="view-home" class="page-view active">
+      <div class="hero-banner">
+        <div class="hero-copy">
+          <span class="pill-tag">✨ INTERACTIVE NUMBER THEORY UNIVERSE</span>
+          <h2>Where Every Problem Becomes an <span class="gradient-text">Adventure!</span></h2>
+          <p>
+            Join <strong>Aarav</strong> and <strong>Maya</strong> to uncover how prime numbers, modular clocks,
+            and factorial mysteries power modern digital security. No dry textbook walls—just live simulations,
+            storytelling videos, and your own AI Math Friend.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="navigateTo('theorems')">Explore the 3 Theorems 🚀</button>
+            <button class="btn-secondary" onclick="navigateTo('mathlab')">Enter The Math Lab 🧪</button>
+          </div>
+        </div>
+        <div class="hero-mascots-card">
+          <div id="hero-friends-stage" class="hero-friends-stage"></div>
+          <div class="mascot-caption">
+            <strong>Aarav &amp; Maya:</strong> "Stuck on a modular puzzle? Click <em>I'm Stuck! Help Me</em> anytime!"
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Theorem Quick Cards -->
+      <div class="section-heading">
+        <h3>Three Pillars of Number Theory</h3>
+        <p>Click any theorem to launch its dedicated visual workbench and live calculator.</p>
+      </div>
+      <div class="cards-grid-3">
+        <article class="feature-card theme-euler" onclick="openTheoremTab('euler')">
+          <div class="card-icon">🧭</div>
+          <h4>1. Euler's Theorem</h4>
+          <p class="formula-preview">a<sup>φ(n)</sup> ≡ 1 (mod n)</p>
+          <p>Discover coprime counting with Euler's totient φ(n) and see how modular cycles underpin RSA cryptography.</p>
+          <span class="card-link">Launch Euler Studio →</span>
+        </article>
+
+        <article class="feature-card theme-wilson" onclick="openTheoremTab('wilson')">
+          <div class="card-icon">🛡️</div>
+          <h4>2. Wilson's Theorem</h4>
+          <p class="formula-preview">(p − 1)! ≡ −1 (mod p)</p>
+          <p>Test prime numbers using factorial remainders and explore why primes are the atoms of digital security.</p>
+          <span class="card-link">Launch Wilson Studio →</span>
+        </article>
+
+        <article class="feature-card theme-fermat" onclick="openTheoremTab('fermat')">
+          <div class="card-icon">⚡</div>
+          <h4>3. Fermat's Little Theorem</h4>
+          <p class="formula-preview">a<sup>p−1</sup> ≡ 1 (mod p)</p>
+          <p>Shrink astronomical powers in seconds and see how fast modular exponentiation powers primality tests.</p>
+          <span class="card-link">Launch Fermat Studio →</span>
+        </article>
+      </div>
+
+      <!-- Daily Mathematical Challenge Banner -->
+      <div class="daily-challenge-box" id="daily-challenge-card">
+        <div>
+          <span class="pill-tag">🔥 DAILY MATHEMATICAL CHALLENGE (+25 BONUS XP)</span>
+          <h3 id="daily-title">Loading today's puzzle...</h3>
+          <p id="daily-question">Fetching from MATHVERSE Backend...</p>
+        </div>
+        <div class="daily-actions">
+          <button class="btn-primary" onclick="jumpToDailyInLab()">Solve in Math Lab →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW B: EXPLORE THE THREE THEOREMS -->
+    <section id="view-theorems" class="page-view">
+      <div class="section-heading">
+        <h2>Explore the Three Theorems</h2>
+        <p>Switch between dedicated visual studios, inspect animated step-by-step proofs, and experiment live.</p>
+      </div>
+
+      <div class="theorem-tabs">
+        <button class="thm-tab active" data-thm="euler">🧭 Euler's Theorem</button>
+        <button class="thm-tab" data-thm="wilson">🛡️ Wilson's Theorem</button>
+        <button class="thm-tab" data-thm="fermat">⚡ Fermat's Little Theorem</button>
+      </div>
+
+      <!-- Dynamic Theorem Workbench Container -->
+      <div id="theorem-workbench" class="theorem-workbench"></div>
+    </section>
+
+    <!-- VIEW C: REAL-WORLD APPLICATIONS & ANIMATED VIDEO PLAYER -->
+    <section id="view-realworld" class="page-view">
+      <div class="section-heading">
+        <h2>Real-World Applications – Mathematics Outside the Classroom</h2>
+        <p>Watch interactive animated video lessons with voice narration &amp; subtitles showing WHERE and WHY number theory works.</p>
+      </div>
+
+      <!-- Interactive Video Theater -->
+      <div class="video-theater-card">
+        <div class="video-screen">
+          <canvas id="rw-video-canvas" width="760" height="320"></canvas>
+          <div id="rw-subtitle-bar" class="video-subtitle-bar">Select a real-world scenario below and press Play!</div>
+        </div>
+        <div class="video-controls-bar">
+          <div class="vc-buttons">
+            <button id="btn-rw-play" class="btn-primary">▶ Play Lesson</button>
+            <button id="btn-rw-pause" class="btn-secondary">⏸ Pause</button>
+            <button id="btn-rw-replay" class="btn-ghost">↺ Replay</button>
+          </div>
+          <label class="voice-toggle">
+            <input type="checkbox" id="rw-voice-checkbox" checked />
+            🔊 Child-Friendly Narration
+          </label>
+        </div>
+      </div>
+
+      <!-- 6 Real-World Scenario Cards -->
+      <div id="realworld-cards-grid" class="cards-grid-3"></div>
+    </section>
+
+    <!-- VIEW D: THE MATH LAB (INTERACTIVE PROBLEM SOLVING) -->
+    <section id="view-mathlab" class="page-view">
+      <div class="section-heading">
+        <h2>🧪 The Math Lab – Interactive Problem-Solving</h2>
+        <p>Filter by theorem or difficulty, test your intuition, and call Aarav &amp; Maya whenever you get stuck.</p>
+      </div>
+
+      <div class="lab-filters-bar">
+        <div class="filter-group">
+          <label>Theorem:</label>
+          <select id="lab-filter-theorem">
+            <option value="all">All Theorems</option>
+            <option value="euler">Euler's Theorem</option>
+            <option value="wilson">Wilson's Theorem</option>
+            <option value="fermat">Fermat's Little Theorem</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Difficulty:</label>
+          <select id="lab-filter-difficulty">
+            <option value="all">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Challenge Zone">Challenge Zone</option>
+          </select>
+        </div>
+        <div class="lab-score-strip">
+          <span>Solved: <strong id="lab-solved-stat">0</strong></span>
+          <span>XP: <strong id="lab-xp-stat">50</strong></span>
+        </div>
+      </div>
+
+      <div class="lab-workspace">
+        <!-- Problem List Sidebar -->
+        <aside id="lab-problem-list" class="lab-problem-list"></aside>
+
+        <!-- Active Problem Card -->
+        <div id="lab-active-card" class="lab-active-card">
+          <div class="lab-card-top">
+            <span id="lab-prob-badge" class="pill-tag">Beginner</span>
+            <span id="lab-prob-xp" class="xp-pill">+25 XP</span>
+          </div>
+          <h3 id="lab-prob-title">Select a problem</h3>
+          <p id="lab-prob-question" class="lab-question-text"></p>
+
+          <div id="lab-answer-area" class="lab-answer-area"></div>
+
+          <div class="lab-action-buttons">
+            <button id="btn-submit-answer" class="btn-primary">Submit Answer ✓</button>
+            <button id="btn-stuck-help" class="btn-stuck">🆘 I'M STUCK! HELP ME.</button>
+          </div>
+
+          <!-- Instant Feedback & Step-by-Step Verification -->
+          <div id="lab-feedback-box" class="lab-feedback-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW E: AI MATH FRIEND -->
+    <section id="view-ai-friend" class="page-view">
+      <div class="section-heading">
+        <h2>🤖 AI Math Friend – Aarav &amp; Maya's Tutoring Desk</h2>
+        <p>Ask why a formula works, request a simpler explanation, or watch an animated chalkboard walkthrough.</p>
+      </div>
+
+      <div class="ai-tutor-layout">
+        <!-- Left: Animated Chalkboard & Video Walkthrough -->
+        <div class="ai-chalkboard-panel">
+          <div class="ai-chars-row" id="ai-chars-stage"></div>
+          <div class="ai-board">
+            <div class="board-header">LIVE CHALKBOARD EXPLANATION</div>
+            <ul id="ai-blackboard-steps" class="ai-board-steps">
+              <li>Click <strong>"I'M STUCK! HELP ME."</strong> in The Math Lab or ask a question on the right!</li>
+            </ul>
+            <button id="btn-ai-narrate-board" class="btn-small-outline">🔊 Narrate Chalkboard Steps</button>
+          </div>
+          <p class="prototype-note">ℹ️ Interactive Symbolic Tutor Engine connected to MATHVERSE Backend (`/api/ai-tutor`).</p>
+        </div>
+
+        <!-- Right: 3 Help Modes & Interactive Chat -->
+        <div class="ai-chat-panel">
+          <div class="ai-mode-buttons">
+            <button class="btn-secondary" onclick="triggerAiHelpMode('explain')">1. Explain It to Me 💡</button>
+            <button class="btn-secondary" onclick="triggerAiHelpMode('video_script')">2. Show Me a Video 🎬</button>
+            <button class="btn-secondary" onclick="focusAiChatInput()">3. Chat With My Math Friend 💬</button>
+          </div>
+
+          <div id="ai-chat-history" class="ai-chat-history">
+            <div class="chat-msg bot">
+              <strong>Maya &amp; Aarav:</strong> Hi there! Ask us anything about Euler's totient, Wilson's factorial test, or Fermat's Little Theorem!
+            </div>
+          </div>
+
+          <div class="ai-quick-prompts">
+            <button onclick="sendQuickAiPrompt('Why is this formula used?')">Why is this formula used?</button>
+            <button onclick="sendQuickAiPrompt('Give me another simple example')">Give me another example</button>
+          </div>
+
+          <form id="ai-chat-form" class="ai-chat-form">
+            <input id="ai-chat-input" type="text" placeholder="Type your math doubt here..." required />
+            <button type="submit" class="btn-primary">Ask ➤</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW F: FORMULA LIBRARY -->
+    <section id="view-formulas" class="page-view">
+      <div class="section-heading">
+        <h2>📜 Interactive Formula Library</h2>
+        <p>Quick reference cards with plain-English meanings and mathematical conditions.</p>
+      </div>
+      <div class="cards-grid-3">
+        <div class="formula-card">
+          <h4>Euler's Theorem</h4>
+          <div class="big-math">a<sup>φ(n)</sup> ≡ 1 (mod n)</div>
+          <p><strong>Condition:</strong> gcd(a, n) = 1</p>
+          <p><strong>Meaning:</strong> Raising a coprime base <em>a</em> to the totient of <em>n</em> always leaves remainder 1 when divided by <em>n</em>.</p>
+        </div>
+        <div class="formula-card">
+          <h4>Euler's Totient Function</h4>
+          <div class="big-math">φ(n) = n ∏ (1 − 1/p)</div>
+          <p><strong>Special Case:</strong> For primes p ≠ q, φ(pq) = (p − 1)(q − 1)</p>
+          <p><strong>Meaning:</strong> Counts how many integers from 1 to <em>n</em> share no common factors with <em>n</em>.</p>
+        </div>
+        <div class="formula-card">
+          <h4>Wilson's Theorem</h4>
+          <div class="big-math">(p − 1)! ≡ −1 (mod p)</div>
+          <p><strong>Condition:</strong> If and only if <em>p</em> is prime</p>
+          <p><strong>Meaning:</strong> Multiply all numbers from 1 to p−1; dividing by p leaves remainder p−1 (which is −1 mod p).</p>
+        </div>
+        <div class="formula-card">
+          <h4>Fermat's Little Theorem</h4>
+          <div class="big-math">a<sup>p−1</sup> ≡ 1 (mod p)</div>
+          <p><strong>Condition:</strong> <em>p</em> is prime and p ∤ a</p>
+          <p><strong>Meaning:</strong> Special case of Euler's Theorem when modulus <em>p</em> is prime, since φ(p) = p − 1.</p>
+        </div>
+        <div class="formula-card">
+          <h4>Fermat's Corollary</h4>
+          <div class="big-math">a<sup>p</sup> ≡ a (mod p)</div>
+          <p><strong>Condition:</strong> Any integer <em>a</em>, prime <em>p</em></p>
+          <p><strong>Meaning:</strong> Raising any integer to a prime power <em>p</em> preserves its remainder modulo <em>p</em>.</p>
+        </div>
+        <div class="formula-card">
+          <h4>Modular Inverse via Fermat</h4>
+          <div class="big-math">a<sup>−1</sup> ≡ a<sup>p−2</sup> (mod p)</div>
+          <p><strong>Condition:</strong> <em>p</em> is prime and gcd(a, p) = 1</p>
+          <p><strong>Meaning:</strong> Finds the modular multiplicative inverse without running the Extended Euclidean Algorithm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW G: LEARNING PROGRESS DASHBOARD, QUIZ ZONE & SCOREBOARD -->
+    <section id="view-dashboard" class="page-view">
+      <div class="section-heading">
+        <h2>🏆 Learning Progress, Quiz Zone &amp; Scoreboard</h2>
+        <p>Track your mastery across all theorems, unlock badges, and take a rapid-fire 3-question Quiz Sprint.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h3>📊 Your Progress</h3>
+          <div class="stats-row">
+            <div class="stat-box"><span id="dash-xp">50</span><small>Total XP</small></div>
+            <div class="stat-box"><span id="dash-solved">0</span><small>Solved</small></div>
+            <div class="stat-box"><span id="dash-streak">1</span><small>Day Streak</small></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div id="dash-mastery-fill" class="progress-bar-fill" style="width: 10%"></div>
+          </div>
+          <h4 style="margin-top:1rem;">🏅 Achievement Badges</h4>
+          <div id="dash-badges-grid" class="badges-grid"></div>
+        </div>
+
+        <div class="dash-card">
+          <h3>⚡ Rapid Quiz Zone</h3>
+          <p>Test yourself on 3 random questions from Euler, Wilson, and Fermat!</p>
+          <button id="btn-start-quiz" class="btn-primary" style="margin-bottom:1rem;">Start 3-Question Quiz Sprint</button>
+          <div id="quiz-zone-container"></div>
+        </div>
+
+        <div class="dash-card">
+          <h3>🥇 Student Scoreboard</h3>
+          <table class="scoreboard-table">
+            <thead>
+              <tr><th>Rank</th><th>Student</th><th>Solved</th><th>XP</th></tr>
+            </thead>
+            <tbody id="scoreboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/characters.js"></script>
+  <script src="/js/theorems.js"></script>
+  <script src="/js/realworld.js"></script>
+  <script src="/js/lab_and_ai.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
